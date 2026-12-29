@@ -15,11 +15,19 @@ von deren HAN-Oberfläche und den zurückgegebenen Daten ab.
 - Ein Gateway, das den HTTPS-Endpunkt `/cgi-bin/hanservice.cgi`, HTTP Digest
   Authentication und die unten beschriebenen Formularfelder bereitstellt.
 
+## Installation und Einrichtung
+
 [![Smartmeter HAN in Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maheis&repository=smartmeter_han&category=integration)
 
 Der Button startet die Einrichtung in Home Assistant.
 
-## Installation und Einrichtung
+## Installation über HACS
+
+1. HACS öffnen und auf **Integrationen** gehen.
+2. Nach **Smartmeter HAN** suchen und installieren.
+3. Home Assistant neu starten.
+
+## Manuelle Installation und Einrichtung
 
 1. Den gesamten Ordner `smartmeter_han` nach
    `config/custom_components/smartmeter_han` kopieren. Der Ordner `brand`
