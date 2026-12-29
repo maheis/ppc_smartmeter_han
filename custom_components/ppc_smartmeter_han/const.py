@@ -1,7 +1,8 @@
-from datetime import timedelta
-
 DOMAIN = "ppc_smartmeter_han"
 
+CONF_SCAN_INTERVAL = "scan_interval"
 CONF_VERIFY_SSL = "verify_ssl"
-DEFAULT_SCAN_INTERVAL = timedelta(minutes=15)
+DEFAULT_SCAN_INTERVAL = 5
+MIN_SCAN_INTERVAL = 1
+MAX_SCAN_INTERVAL = 1440
 DEFAULT_TIMEOUT = 30

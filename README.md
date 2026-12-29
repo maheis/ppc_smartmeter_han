@@ -52,6 +52,11 @@ von deren HAN-Oberfläche und den zurückgegebenen Daten ab.
 3. Bei Bedarf die TLS-Zertifikatsprüfung aktivieren und die Einrichtung
    abschließen.
 
+Das Abfrageintervall beträgt standardmäßig **5 Minuten**, auch für bereits
+eingerichtete Gateways. Es lässt sich unter **Einstellungen → Geräte & Dienste →
+PPC Smartmeter HAN → Konfigurieren** auf 1 bis 1440 Minuten ändern. Nach einer
+Änderung wird die Integration neu geladen und sofort abgefragt.
+
 Lokale Icons für benutzerdefinierte Integrationen werden ab Home Assistant
 2026.3 unterstützt. Nach einer Änderung des Icons kann ein Neuladen des Browsers
 wegen des Caches nötig sein.
@@ -70,8 +75,8 @@ in Logs oder Screenshots veröffentlichen.
 
 Bei der Einrichtung prüft sie zunächst mit einer HTTPS-GET-Anfrage, ob der
 HAN-Dienst erreichbar ist und keinen HTTP-Fehler zurückgibt. Die eigentlichen
-Messdaten werden anschließend bei der ersten Aktualisierung und danach alle
-15 Minuten gelesen:
+Messdaten werden anschließend bei der ersten Aktualisierung und danach im
+konfigurierten Intervall gelesen:
 
 1. Die Integration ruft den HAN-Dienst ab und liest ein Formular-Token aus der
    HTML-Antwort.

@@ -20,6 +20,19 @@
       "already_configured": "This host is already configured."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Polling interval",
+        "data": {
+          "scan_interval": "Polling interval (minutes)"
+        },
+        "data_description": {
+          "scan_interval": "Between 1 and 1440 minutes."
+        }
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "meter_reading": {

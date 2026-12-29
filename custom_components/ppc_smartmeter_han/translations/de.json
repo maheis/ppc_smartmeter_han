@@ -20,6 +20,19 @@
       "already_configured": "Dieser Host ist bereits eingerichtet."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Abfrageintervall",
+        "data": {
+          "scan_interval": "Abfrageintervall (Minuten)"
+        },
+        "data_description": {
+          "scan_interval": "Zwischen 1 und 1440 Minuten."
+        }
+      }
+    }
+  },
   "entity": {
     "sensor": {
       "meter_reading": {
