@@ -1,5 +1,7 @@
 # Smartmeter HAN für Home Assistant
 
+![Smartmeter HAN Icon](https://raw.githubusercontent.com/maheis/smartmeter_han/main/brand/icon.png)
+
 Eine lokale, inoffizielle Home-Assistant-Integration zum Auslesen des HAN-Dienstes
 eines Smart-Meter-Gateways von **PPC (Power Plus Communications AG)**. Sie ist
 nicht mit PPC verbunden oder von PPC unterstützt.
