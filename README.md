@@ -18,7 +18,7 @@ von deren HAN-Oberfläche und den zurückgegebenen Daten ab.
   Authentication und die unten beschriebenen Formularfelder bereitstellt.
 - Die automatisierten Tests laufen derzeit mit Home Assistant 2026.12.4.
 
-## Installation
+## Installation und Einrichtung
 
 <!-- ha-marketplace:exclude-start -->
 ### Über Marketplace oder HACS
@@ -39,7 +39,7 @@ von deren HAN-Oberfläche und den zurückgegebenen Daten ab.
 2. Home Assistant neu starten.
 <!-- ha-marketplace:exclude-end -->
 
-## Einrichtung
+### Einrichtung
 
 [![PPC Smartmeter HAN in Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ppc_smartmeter_han)
 
