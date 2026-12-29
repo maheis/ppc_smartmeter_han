@@ -1,0 +1,18 @@
+{
+  "domain": "ppc_smartmeter_han",
+  "name": "PPC Smartmeter HAN",
+  "categories": ["energy.meters_monitoring"],
+  "codeowners": [
+    "@maheis"
+  ],
+  "config_flow": true,
+  "connectivity": ["network"],
+  "documentation": "https://github.com/maheis/ppc_smartmeter_han",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/maheis/ppc_smartmeter_han/issues",
+  "requirements": [
+    "beautifulsoup4==4.15.0"
+  ],
+  "version": "0.1.0"
+}

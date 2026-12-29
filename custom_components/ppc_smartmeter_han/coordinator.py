@@ -29,7 +29,7 @@ class SmartmeterData:
     obis: str
 
 
-class SmartmeterHanCoordinator(DataUpdateCoordinator[SmartmeterData]):
+class PpcSmartmeterHanCoordinator(DataUpdateCoordinator[SmartmeterData]):
     """Coordinator polling the HAN service every 15 minutes."""
 
     def __init__(self, hass: HomeAssistant, entry: ConfigEntry) -> None:

@@ -1,6 +1,6 @@
-# Smartmeter HAN für Home Assistant
+# PPC Smartmeter HAN für Home Assistant
 
-![Smartmeter HAN Icon](https://raw.githubusercontent.com/maheis/smartmeter_han/main/brand/icon.png)
+![PPC Smartmeter HAN Icon](custom_components/ppc_smartmeter_han/brand/icon.png)
 
 Eine lokale, inoffizielle Home-Assistant-Integration zum Auslesen des HAN-Dienstes
 eines Smart-Meter-Gateways von **PPC (Power Plus Communications AG)**. Sie ist
@@ -16,34 +16,45 @@ von deren HAN-Oberfläche und den zurückgegebenen Daten ab.
 - Benutzername und Passwort für den HAN-Dienst.
 - Ein Gateway, das den HTTPS-Endpunkt `/cgi-bin/hanservice.cgi`, HTTP Digest
   Authentication und die unten beschriebenen Formularfelder bereitstellt.
+- Die automatisierten Tests laufen derzeit mit Home Assistant 2026.12.4.
 
-## Installation und Einrichtung
+## Installation
 
-[![Smartmeter HAN in Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maheis&repository=smartmeter_han&category=integration)
+<!-- ha-marketplace:exclude-start -->
+### Über Marketplace oder HACS
 
-Der Button startet die Einrichtung in Home Assistant.
+[![Repository in Home Assistant öffnen](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maheis&repository=ppc_smartmeter_han&category=integration)
 
-## Installation über HACS
+1. Über den Button das Repository in Marketplace oder HACS öffnen. Solange es
+   nicht im öffentlichen Katalog enthalten ist, als benutzerdefiniertes
+   Repository der Kategorie **Integration** hinzufügen.
+2. **PPC Smartmeter HAN** installieren und gegebenenfalls Home Assistant neu
+   starten.
 
-1. HACS öffnen und auf **Integrationen** gehen.
-2. Nach **Smartmeter HAN** suchen und installieren.
-3. Home Assistant neu starten.
+### Manuell
 
-## Manuelle Installation und Einrichtung
-
-1. Den gesamten Ordner `smartmeter_han` nach
-   `config/custom_components/smartmeter_han` kopieren. Der Ordner `brand`
+1. Den Ordner `custom_components/ppc_smartmeter_han` aus diesem Repository nach
+   `config/custom_components/ppc_smartmeter_han` kopieren. Der Ordner `brand`
    enthält das Integrations-Icon.
 2. Home Assistant neu starten.
-3. Den Button unten verwenden oder unter **Einstellungen → Geräte & Dienste →
-   Integration hinzufügen** nach **Smartmeter HAN** suchen.
-4. Die IP-Adresse oder den Hostnamen ohne `https://`, den Benutzernamen und das
+<!-- ha-marketplace:exclude-end -->
+
+## Einrichtung
+
+[![PPC Smartmeter HAN in Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=ppc_smartmeter_han)
+
+1. Nach der Installation den Button verwenden oder unter **Einstellungen →
+   Geräte & Dienste → Integration hinzufügen** nach **PPC Smartmeter HAN**
+   suchen.
+2. Die IP-Adresse oder den Hostnamen ohne `https://`, den Benutzernamen und das
    Passwort eingeben. Als Host ist `192.168.1.200` vorbelegt und kann geändert
    werden.
-5. Bei Bedarf die SSL-Zertifikatsprüfung aktivieren und die Einrichtung
+3. Bei Bedarf die TLS-Zertifikatsprüfung aktivieren und die Einrichtung
    abschließen.
 
-
+Lokale Icons für benutzerdefinierte Integrationen werden ab Home Assistant
+2026.3 unterstützt. Nach einer Änderung des Icons kann ein Neuladen des Browsers
+wegen des Caches nötig sein.
 
 ### Sicherheit
 
@@ -95,7 +106,19 @@ verhindern oder zu einem falschen Wert führen.
   Einstellung der Zertifikatsprüfung kontrollieren.
 - Bei einem Fehler während der Einrichtung das vollständige
   Home-Assistant-Core-Protokoll zum Zeitpunkt des Fehlers prüfen. Neben
-  `smartmeter_han` können auch Einträge unter `aiohttp.server` relevant sein.
+  `ppc_smartmeter_han` können auch Einträge unter `aiohttp.server` relevant sein.
 - Falls die Einrichtung gelingt, aber der Sensor keine Daten liefert, im
   Protokoll nach `HAN poll failed` suchen. Fehlende Token, Zähler-IDs oder
   HTML-Elemente können auf eine abweichende Oberfläche hinweisen.
+
+## Entwicklung und Tests
+
+Die Tests benötigen Python 3.14 und können in einer virtuellen Umgebung mit
+`python -m pip install -r requirements_test.txt` und `python -m pytest` gestartet
+werden. Sie verwenden ein simuliertes Gateway.
+
+GitHub Actions führen außerdem Marketplace- und hassfest-Validierungen aus.
+
+## Lizenz
+
+Der Quellcode steht unter der [MIT-Lizenz](LICENSE).

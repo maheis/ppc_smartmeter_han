@@ -17,8 +17,8 @@ from .const import CONF_VERIFY_SSL, DEFAULT_TIMEOUT, DOMAIN
 _LOGGER = logging.getLogger(__name__)
 
 
-class SmartmeterHanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Config flow for Smartmeter HAN."""
+class PpcSmartmeterHanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
+    """Config flow for PPC Smartmeter HAN."""
 
     VERSION = 1
 
@@ -34,11 +34,11 @@ class SmartmeterHanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             try:
                 await self.hass.async_add_executor_job(self._test_connection, user_input)
             except RequestException as err:
-                _LOGGER.warning("Smartmeter HAN connection error: %s", err)
+                _LOGGER.warning("PPC Smartmeter HAN connection error: %s", err)
                 errors["base"] = "cannot_connect"
             except Exception as err:
                 _LOGGER.exception(
-                    "Smartmeter HAN unexpected error during setup: %s", err
+                    "PPC Smartmeter HAN unexpected error during setup: %s", err
                 )
                 errors["base"] = "unknown"
             else:

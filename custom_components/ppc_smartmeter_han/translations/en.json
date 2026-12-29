@@ -1,0 +1,30 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the PPC smart meter gateway",
+        "description": "Enter the HAN service connection details.",
+        "data": {
+          "host": "Host",
+          "username": "Username",
+          "password": "Password",
+          "verify_ssl": "Verify TLS certificate"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not connect to the HAN service.",
+      "unknown": "An unexpected error occurred."
+    },
+    "abort": {
+      "already_configured": "This host is already configured."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "meter_reading": {
+        "name": "Meter reading"
+      }
+    }
+  }
+}
