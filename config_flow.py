@@ -29,7 +29,7 @@ class SmartmeterHanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             await self.async_set_unique_id(user_input[CONF_HOST].strip())
-            self._abort_if_unique_configured()
+            self._abort_if_unique_id_configured()
 
             try:
                 await self.hass.async_add_executor_job(self._test_connection, user_input)
@@ -50,7 +50,8 @@ class SmartmeterHanConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         schema = vol.Schema(
             {
                 vol.Required(
-                    CONF_HOST, default=user_input[CONF_HOST] if user_input else ""
+                    CONF_HOST,
+                    default=user_input[CONF_HOST] if user_input else "192.168.1.200",
                 ): str,
                 vol.Required(
                     CONF_USERNAME,
