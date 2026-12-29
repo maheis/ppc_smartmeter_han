@@ -15,6 +15,10 @@ von deren HAN-Oberfläche und den zurückgegebenen Daten ab.
 - Ein Gateway, das den HTTPS-Endpunkt `/cgi-bin/hanservice.cgi`, HTTP Digest
   Authentication und die unten beschriebenen Formularfelder bereitstellt.
 
+[![Smartmeter HAN in Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=maheis&repository=smartmeter_han&category=integration)
+
+Der Button startet die Einrichtung in Home Assistant.
+
 ## Installation und Einrichtung
 
 1. Den gesamten Ordner `smartmeter_han` nach
@@ -29,14 +33,7 @@ von deren HAN-Oberfläche und den zurückgegebenen Daten ab.
 5. Bei Bedarf die SSL-Zertifikatsprüfung aktivieren und die Einrichtung
    abschließen.
 
-[![Smartmeter HAN in Home Assistant einrichten](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=smartmeter_han)
 
-Der Button startet die Einrichtung in Home Assistant. Die Integration muss
-vorher wie oben beschrieben installiert und Home Assistant neu gestartet sein.
-
-Lokale Icons für benutzerdefinierte Integrationen werden ab Home Assistant
-2026.3 unterstützt. Nach einer Änderung des Icons kann ein Neuladen des Browsers
-wegen des Caches nötig sein.
 
 ### Sicherheit
 
