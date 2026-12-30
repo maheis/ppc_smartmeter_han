@@ -10,10 +10,18 @@
           "password": "Password",
           "verify_ssl": "Verify TLS certificate"
         }
+      },
+      "reauth_confirm": {
+        "title": "Sign in again",
+        "description": "Authentication with the gateway failed. Enter the current password.",
+        "data": {
+          "password": "Password"
+        }
       }
     },
     "error": {
       "cannot_connect": "Could not connect to the HAN service.",
+      "invalid_auth": "Authentication failed. Check the password.",
       "unknown": "An unexpected error occurred."
     },
     "abort": {

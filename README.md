@@ -71,6 +71,11 @@ Angreifer, der sich als Gateway ausgibt. Nach Möglichkeit ein vertrauenswürdig
 Zertifikat verwenden und die Prüfung aktivieren. Zugangsdaten und Tokens nicht
 in Logs oder Screenshots veröffentlichen.
 
+Wenn das Gateway eine Abfrage mit HTTP 401 ablehnt, stoppt die regelmäßige
+Abfrage und Home Assistant fordert zur erneuten Eingabe des Passworts auf.
+Nach erfolgreicher Anmeldung wird die bestehende Integration neu geladen;
+Zähler und Einstellungen bleiben erhalten.
+
 ## Was die Integration macht
 
 Bei der Einrichtung prüft sie zunächst mit einer HTTPS-GET-Anfrage, ob der

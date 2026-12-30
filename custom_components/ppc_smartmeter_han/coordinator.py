@@ -12,6 +12,7 @@ from requests.auth import HTTPDigestAuth
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import CONF_HOST, CONF_PASSWORD, CONF_USERNAME
 from homeassistant.core import HomeAssistant
+from homeassistant.exceptions import ConfigEntryAuthFailed
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
@@ -43,6 +44,7 @@ class PpcSmartmeterHanCoordinator(DataUpdateCoordinator[SmartmeterData]):
         super().__init__(
             hass,
             _LOGGER,
+            config_entry=entry,
             name=DOMAIN,
             update_interval=timedelta(
                 minutes=entry.options.get(CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL)
@@ -57,7 +59,11 @@ class PpcSmartmeterHanCoordinator(DataUpdateCoordinator[SmartmeterData]):
     async def _async_update_data(self) -> SmartmeterData:
         try:
             return await self.hass.async_add_executor_job(self._fetch_sync)
-        except Exception as err:
+        except requests.exceptions.HTTPError as err:
+            if err.response is not None and err.response.status_code == 401:
+                raise ConfigEntryAuthFailed("HAN authentication failed") from err
+            raise UpdateFailed(f"HAN poll failed: {err}") from err
+        except (requests.exceptions.RequestException, ValueError) as err:
             raise UpdateFailed(f"HAN poll failed: {err}") from err
 
     def _fetch_sync(self) -> SmartmeterData:

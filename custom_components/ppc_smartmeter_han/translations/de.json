@@ -10,10 +10,18 @@
           "password": "Passwort",
           "verify_ssl": "TLS-Zertifikat prüfen"
         }
+      },
+      "reauth_confirm": {
+        "title": "Erneut anmelden",
+        "description": "Die Anmeldung am Gateway ist fehlgeschlagen. Gib das aktuelle Passwort ein.",
+        "data": {
+          "password": "Passwort"
+        }
       }
     },
     "error": {
       "cannot_connect": "Verbindung zum HAN-Dienst fehlgeschlagen.",
+      "invalid_auth": "Die Anmeldung ist fehlgeschlagen. Prüfe das Passwort.",
       "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "abort": {
