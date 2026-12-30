@@ -25,7 +25,8 @@
       "unknown": "Ein unerwarteter Fehler ist aufgetreten."
     },
     "abort": {
-      "already_configured": "Dieser Host ist bereits eingerichtet."
+      "already_configured": "Dieser Host ist bereits eingerichtet.",
+      "reauth_successful": "Die erneute Anmeldung war erfolgreich."
     }
   },
   "options": {

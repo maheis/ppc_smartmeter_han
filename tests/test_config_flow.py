@@ -144,6 +144,7 @@ async def test_translations_are_loaded(hass, language, host_label, meter_label):
     assert config[f"component.{DOMAIN}.config.error.invalid_auth"]
     assert config[f"component.{DOMAIN}.config.step.reauth_confirm.data.password"]
     assert config[f"component.{DOMAIN}.config.abort.already_configured"]
+    assert config[f"component.{DOMAIN}.config.abort.reauth_successful"]
     assert (
         entities[f"component.{DOMAIN}.entity.sensor.meter_reading.name"] == meter_label
     )

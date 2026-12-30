@@ -25,7 +25,8 @@
       "unknown": "An unexpected error occurred."
     },
     "abort": {
-      "already_configured": "This host is already configured."
+      "already_configured": "This host is already configured.",
+      "reauth_successful": "Reauthentication was successful."
     }
   },
   "options": {
